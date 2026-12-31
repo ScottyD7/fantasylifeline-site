@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fantasy Lifeline Week 17 full PPR rankings — sleepers, busts, and bye teams." />
+  <title>Week 17 Rankings — Fantasy Lifeline</title>
+  <link rel="icon" type="image/jpeg" href="assets/fll-logo.jpg" />
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #12203a;
+      --navy-card: #152744;
+      --red: #E0182D;
+      --red-dim: #B31224;
+      --text: #f0f4fa;
+      --muted: #9aadc4;
+      --border: rgba(224, 24, 45, 0.25);
+      --radius: 14px;
+      --max: 960px;
+      --hit: #3dd68c;
+      --miss: #ff6b6b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .field-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80' viewBox='0 0 120 80'%3E%3Crect fill='%230a1628' width='120' height='80'/%3E%3Cpath d='M0 40h120M60 0v80' stroke='%23E0182D' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='60' cy='40' r='12' stroke='%23E0182D' stroke-width='1.5' fill='none'/%3E%3Cpath d='M20 10v60M100 10v60' stroke='%23E0182D' stroke-width='1' fill='none' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 120px 80px;
+    }
+    .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem 3rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0 0.5rem; gap: 1rem; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; }
+    .logo-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: block; box-shadow: 0 0 18px rgba(224, 24, 45, 0.35); flex-shrink: 0; }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+    .nav a:hover, .nav a.active { color: var(--red); }
+    .live-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--red); padding: 0.28rem 0.65rem; border-radius: 999px; }
+    section { margin-top: 2rem; padding: 1.75rem 1.4rem; background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); }
+    .section-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); margin-bottom: 0.55rem; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.2rem, 3vw, 1.45rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
+    .lede { color: var(--muted); max-width: 640px; margin-bottom: 1rem; }
+    .note { font-size: 0.9rem; color: var(--muted); background: rgba(224,24,45,0.08); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin: 1rem 0; }
+    .grade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; margin: 1rem 0 0.5rem; }
+    .grade-card { background: var(--navy-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem; }
+    .grade-card .pos { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.35rem; }
+    .grade-card .stat { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .grade-card .explain { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .pos-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .pos-tabs a { text-decoration: none; font-size: 0.8rem; font-weight: 800; color: var(--red); border: 1px solid var(--border); background: rgba(224,24,45,0.06); padding: 0.35rem 0.8rem; border-radius: 999px; }
+    .pos-tabs a:hover { background: rgba(224,24,45,0.15); }
+    .table-wrap { overflow-x: auto; margin-top: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    th, td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { background: var(--navy-card); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; position: sticky; top: 0; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(224,24,45,0.04); }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+    .muted { color: var(--muted); }
+    .hit { color: var(--hit); font-weight: 800; }
+    .miss { color: var(--miss); font-weight: 800; }
+    .dnp { color: var(--muted); font-style: italic; }
+    .badge { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.45rem; border-radius: 999px; }
+    .badge-bye { background: rgba(154,173,196,0.15); color: var(--muted); border: 1px solid rgba(154,173,196,0.3); }
+    footer { text-align: center; padding: 2.5rem 1rem 1.5rem; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+    footer strong { color: var(--text); font-weight: 700; }
+    footer a { color: var(--red); text-decoration: none; font-weight: 700; }
+    @media (max-width: 520px) {
+      section { padding: 1.35rem 1rem; }
+      th, td { padding: 0.45rem 0.5rem; }
+    }
+</style>
+</head>
+<body>
+  <div class="field-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">
+          <img src="assets/fll-logo.jpg" alt="" width="40" height="40" />
+        </span>
+        Fantasy Lifeline
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="week-8.html">Week 8</a>
+        <a href="week-9.html">Week 9</a>
+        <a href="week-10.html">Week 10</a>
+        <a href="week-11.html">Week 11</a>
+        <a href="week-12.html">Week 12</a>
+        <a href="week-13.html">Week 13</a>
+        <a href="week-14.html">Week 14</a>
+        <a href="week-15.html">Week 15</a>
+        <a href="week-16.html">Week 16</a>
+        <a href="week-17.html" class="active">Week 17</a>
+      </nav>
+    </header>
+
+    <section style="margin-top:1.25rem">
+      <div class="section-label">Week 17 · Full PPR</div>
+      <h1>Week 17 rankings</h1>
+      <p class="lede">Built Tuesday, Dec 29, 2026 (America/Detroit). Full PPR only. Lists update daily for injuries and news.</p>
+      <!--UPDATE-->
+      <div class="note"><strong>Updated Thu Dec 31, 2026</strong> (America/Detroit)</div>
+      <div class="note"><strong>News:</strong> Wednesday practice reports are in. Bijan Robinson (knee) practiced fully and re-enters at RB22; Chase Brown has no injury designation for tonight and rises RB26→RB21; Drake London (concussion protocol, &quot;trending in the right direction&quot;) climbs WR19→WR15. New questionables: DeVonta Smith (calf, did not practice), Trey McBride (knee, limited) and Rhamondre Stevenson (knee, limited). No ranked player has been ruled out, and no team has announced Week 17 rest.</div>
+      <!--/UPDATE-->
+      <div class="note"><strong>Results:</strong> Actual finishes and the grade card post next <strong>Tuesday</strong> after Monday Night Football.</div>
+      <p class="lede" style="margin-bottom:0.4rem"><span class="badge badge-bye">Bye</span> No teams on bye this week — all 32 teams play, so every team can appear on these lists. Thursday: BAL at CIN, 8:15 PM ET (locks Thursday). Saturday: WAS at JAX, 4:30 PM ET, and KC at LAC, 8:00 PM ET (lock Saturday). Sunday night: DEN at NE. MNF: HOU at GB.</p>
+    </section>
+
+    <div class="pos-tabs" role="navigation" aria-label="Positions">
+      <a href="#qb">QB (15)</a>
+      <a href="#rb">RB (30)</a>
+      <a href="#wr">WR (48)</a>
+      <a href="#te">TE (24)</a>
+      <a href="#sleepers">Sleepers</a>
+      <a href="#busts">Busts</a>
+    </div>
+
+    <section id="qb" aria-labelledby="qb-heading">
+      <div class="section-label">QB · 15 ranked · Full PPR proj</div>
+      <h2 id="qb-heading">Quarterbacks</h2>
+      <div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Note</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>Josh Allen</td><td class='muted'>BUF</td><td class='muted'>at MIA</td><td class='num'>24.4</td><td class='muted' style='font-size:0.8rem'>Margin#2; IT 30.0</td></tr>
+<tr><td class='num'>2</td><td>Joe Burrow</td><td class='muted'>CIN</td><td class='muted'>vs. BAL</td><td class='num'>23.5</td><td class='muted' style='font-size:0.8rem'>Margin#1; IT 31.25; EARLY Thu 12/31 8:15 PM ET (not locked)</td></tr>
+<tr><td class='num'>3</td><td>Brock Purdy</td><td class='muted'>SF</td><td class='muted'>vs. PHI</td><td class='num'>21.2</td><td class='muted' style='font-size:0.8rem'>Margin#4; IT 29.25</td></tr>
+<tr><td class='num'>4</td><td>Dak Prescott</td><td class='muted'>DAL</td><td class='muted'>vs. NYG</td><td class='num'>21.1</td><td class='muted' style='font-size:0.8rem'>Margin#3; IT 28.0</td></tr>
+<tr><td class='num'>5</td><td>Caleb Williams</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>19.2</td><td class='muted' style='font-size:0.8rem'>Margin#6; soft vs DET (Margin); IT 27.75</td></tr>
+<tr><td class='num'>6</td><td>Trevor Lawrence</td><td class='muted'>JAX</td><td class='muted'>vs. WAS</td><td class='num'>18.0</td><td class='muted' style='font-size:0.8rem'>Margin#9; EARLY Sat 1/2 4:30 PM ET (not locked)</td></tr>
+<tr><td class='num'>7</td><td>Jordan Love</td><td class='muted'>GB</td><td class='muted'>vs. HOU</td><td class='num'>17.9</td><td class='muted' style='font-size:0.8rem'>Margin#8; MNF Mon 1/4 (not locked)</td></tr>
+<tr><td class='num'>8</td><td>Fernando Mendoza</td><td class='muted'>LV</td><td class='muted'>at ARI</td><td class='num'>18.4</td><td class='muted' style='font-size:0.8rem'>Margin#5</td></tr>
+<tr><td class='num'>9</td><td>Patrick Mahomes II</td><td class='muted'>KC</td><td class='muted'>at LAC</td><td class='num'>18.0</td><td class='muted' style='font-size:0.8rem'>Margin#7; EARLY Sat 1/2 8:00 PM ET (not locked)</td></tr>
+<tr><td class='num'>10</td><td>Spencer Rattler</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>16.0</td><td class='muted' style='font-size:0.8rem'>consensus blend</td></tr>
+<tr><td class='num'>11</td><td>Jameis Winston</td><td class='muted'>NYG</td><td class='muted'>at DAL</td><td class='num'>15.3</td><td class='muted' style='font-size:0.8rem'>Margin#10; soft vs DAL (Margin)</td></tr>
+<tr><td class='num'>12</td><td>Jared Goff</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>16.2</td><td class='muted' style='font-size:0.8rem'>consensus blend</td></tr>
+<tr><td class='num'>13</td><td>Shedeur Sanders</td><td class='muted'>CLE</td><td class='muted'>vs. IND</td><td class='num'>16.1</td><td class='muted' style='font-size:0.8rem'>consensus blend</td></tr>
+<tr><td class='num'>14</td><td>C.J. Stroud</td><td class='muted'>HOU</td><td class='muted'>at GB</td><td class='num'>16.2</td><td class='muted' style='font-size:0.8rem'>low IT 19.0; MNF Mon 1/4 (not locked)</td></tr>
+<tr><td class='num'>15</td><td>Jayden Daniels</td><td class='muted'>WAS</td><td class='muted'>at JAX</td><td class='num'>15.6</td><td class='muted' style='font-size:0.8rem'>low IT 18.5; EARLY Sat 1/2 4:30 PM ET (not locked)</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="rb" aria-labelledby="rb-heading">
+      <div class="section-label">RB · 30 ranked · Full PPR proj</div>
+      <h2 id="rb-heading">Running backs</h2>
+      <div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Note</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>Jahmyr Gibbs</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>23.6</td><td class='muted' style='font-size:0.8rem'>Margin#1; L3 snap 71%, 27.7 opp/g</td></tr>
+<tr><td class='num'>2</td><td>Kenneth Walker III</td><td class='muted'>KC</td><td class='muted'>at LAC</td><td class='num'>21.4</td><td class='muted' style='font-size:0.8rem'>Margin#3; EARLY Sat 1/2 8:00 PM ET (not locked); L3 snap 77%, 25.0 opp/g</td></tr>
+<tr><td class='num'>3</td><td>Christian McCaffrey</td><td class='muted'>SF</td><td class='muted'>vs. PHI</td><td class='num'>20.7</td><td class='muted' style='font-size:0.8rem'>Margin#2; IT 29.25; L3 snap 76%, 19.7 opp/g</td></tr>
+<tr><td class='num'>4</td><td>Chuba Hubbard</td><td class='muted'>CAR</td><td class='muted'>vs. SEA</td><td class='num'>17.5</td><td class='muted' style='font-size:0.8rem'>Margin#6; L3 snap 76%, 29.3 opp/g</td></tr>
+<tr><td class='num'>5</td><td>Ashton Jeanty</td><td class='muted'>LV</td><td class='muted'>at ARI</td><td class='num'>18.6</td><td class='muted' style='font-size:0.8rem'>Margin#10; L3 snap 70%, 23.3 opp/g</td></tr>
+<tr><td class='num'>6</td><td>James Cook III</td><td class='muted'>BUF</td><td class='muted'>at MIA</td><td class='num'>18.4</td><td class='muted' style='font-size:0.8rem'>Margin#7; IT 30.0; CONDITIONAL rest risk: Bills likely to ease workload if AFC No. 1 seed…</td></tr>
+<tr><td class='num'>7</td><td>D&#x27;Andre Swift</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>17.5</td><td class='muted' style='font-size:0.8rem'>Margin#5; IT 27.75; L3 snap 55%, 15.7 opp/g</td></tr>
+<tr><td class='num'>8</td><td>Blake Corum</td><td class='muted'>LAR</td><td class='muted'>at TB</td><td class='num'>16.7</td><td class='muted' style='font-size:0.8rem'>Margin#8; L3 snap 55%, 19.3 opp/g</td></tr>
+<tr><td class='num'>9</td><td>Tony Pollard</td><td class='muted'>TEN</td><td class='muted'>vs. PIT</td><td class='num'>16.8</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; L3 snap 91%, 25.3 opp/g</td></tr>
+<tr><td class='num'>10</td><td>Javonte Williams</td><td class='muted'>DAL</td><td class='muted'>vs. NYG</td><td class='num'>16.0</td><td class='muted' style='font-size:0.8rem'>IT 28.0; L3 snap 77%, 15.7 opp/g</td></tr>
+<tr><td class='num'>11</td><td>Josh Jacobs</td><td class='muted'>GB</td><td class='muted'>vs. HOU</td><td class='num'>14.7</td><td class='muted' style='font-size:0.8rem'>MNF Mon 1/4 (not locked); L3 snap 64%, 22.0 opp/g</td></tr>
+<tr><td class='num'>12</td><td>Sean Tucker</td><td class='muted'>TB</td><td class='muted'>vs. LAR</td><td class='num'>15.2</td><td class='muted' style='font-size:0.8rem'>Margin#9; low IT 18.5; L3 snap 46%, 20.3 opp/g</td></tr>
+<tr><td class='num'>13</td><td>Zach Charbonnet</td><td class='muted'>SEA</td><td class='muted'>at CAR</td><td class='num'>13.8</td><td class='muted' style='font-size:0.8rem'>TBD: Q (concussion): practiced in full Wed (Seahawks.com via ESPN 12/30); FBG projects 0.0…</td></tr>
+<tr><td class='num'>14</td><td>Jonathan Taylor</td><td class='muted'>IND</td><td class='muted'>at CLE</td><td class='num'>14.2</td><td class='muted' style='font-size:0.8rem'>low IT 17.5; L3 snap 79%, 22.0 opp/g</td></tr>
+<tr><td class='num'>15</td><td>Rhamondre Stevenson</td><td class='muted'>NE</td><td class='muted'>vs. DEN</td><td class='num'>14.6</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; TBD: Q (knee): limited Wed (ESPN 12/30) — no fade (tweak 3: trend not down);…</td></tr>
+<tr><td class='num'>16</td><td>Bhayshul Tuten</td><td class='muted'>JAX</td><td class='muted'>vs. WAS</td><td class='num'>12.9</td><td class='muted' style='font-size:0.8rem'>EARLY Sat 1/2 4:30 PM ET (not locked); L3 snap 49%, 19.7 opp/g</td></tr>
+<tr><td class='num'>17</td><td>Jonah Coleman</td><td class='muted'>DEN</td><td class='muted'>at NE</td><td class='num'>12.9</td><td class='muted' style='font-size:0.8rem'>L3 snap 44%, 14.0 opp/g</td></tr>
+<tr><td class='num'>18</td><td>Omarion Hampton</td><td class='muted'>LAC</td><td class='muted'>vs. KC</td><td class='num'>12.7</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; EARLY Sat 1/2 8:00 PM ET (not locked); L3 snap 74%, 19.7 opp/g</td></tr>
+<tr><td class='num'>19</td><td>Jaylen Warren</td><td class='muted'>PIT</td><td class='muted'>at TEN</td><td class='num'>12.7</td><td class='muted' style='font-size:0.8rem'>L3 snap 54%, 15.7 opp/g</td></tr>
+<tr><td class='num'>20</td><td>Cam Skattebo</td><td class='muted'>NYG</td><td class='muted'>at DAL</td><td class='num'>12.8</td><td class='muted' style='font-size:0.8rem'>soft vs DAL (Margin); L3 snap 48%, 12.7 opp/g</td></tr>
+<tr><td class='num'>21</td><td>Chase Brown</td><td class='muted'>CIN</td><td class='muted'>vs. BAL</td><td class='num'>12.9</td><td class='muted' style='font-size:0.8rem'>IT 31.25; EARLY Thu 12/31 8:15 PM ET (not locked); L3 snap 73%, 15.7 opp/g</td></tr>
+<tr><td class='num'>22</td><td>Bijan Robinson</td><td class='muted'>ATL</td><td class='muted'>vs. NO</td><td class='num'>16.1</td><td class='muted' style='font-size:0.8rem'>Margin#4; soft vs NO (Margin); L3 snap 71%, 21.3 opp/g</td></tr>
+<tr><td class='num'>23</td><td>Justice Hill</td><td class='muted'>BAL</td><td class='muted'>at CIN</td><td class='num'>12.4</td><td class='muted' style='font-size:0.8rem'>EARLY Thu 12/31 8:15 PM ET (not locked); L3 snap 47%, 13.0 opp/g</td></tr>
+<tr><td class='num'>24</td><td>Jeremiyah Love</td><td class='muted'>ARI</td><td class='muted'>vs. LV</td><td class='num'>11.3</td><td class='muted' style='font-size:0.8rem'>L1 snap 48%, 16.0 opp/g</td></tr>
+<tr><td class='num'>25</td><td>Ollie Gordon II</td><td class='muted'>MIA</td><td class='muted'>vs. BUF</td><td class='num'>12.3</td><td class='muted' style='font-size:0.8rem'>low IT 13.5; TBD: Q (ankle): limited Wed (ESPN 12/30) — no fade (tweak 3: trend not down);…</td></tr>
+<tr><td class='num'>26</td><td>Braelon Allen</td><td class='muted'>NYJ</td><td class='muted'>vs. MIN</td><td class='num'>10.9</td><td class='muted' style='font-size:0.8rem'>low IT 17.25; L3 snap 52%, 22.3 opp/g</td></tr>
+<tr><td class='num'>27</td><td>Travis Etienne Jr.</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>11.3</td><td class='muted' style='font-size:0.8rem'>soft vs ATL (Margin); L3 snap 51%, 15.0 opp/g</td></tr>
+<tr><td class='num'>28</td><td>Derrick Henry</td><td class='muted'>BAL</td><td class='muted'>at CIN</td><td class='num'>11.1</td><td class='muted' style='font-size:0.8rem'>EARLY Thu 12/31 8:15 PM ET (not locked); L3 snap 52%, 15.7 opp/g</td></tr>
+<tr><td class='num'>29</td><td>Audric Estime</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>10.8</td><td class='muted' style='font-size:0.8rem'>soft vs ATL (Margin); TBD: Q (illness): did not take part in Wed walkthrough (ESPN 12/30)…</td></tr>
+<tr><td class='num'>30</td><td>RJ Harvey</td><td class='muted'>DEN</td><td class='muted'>at NE</td><td class='num'>11.0</td><td class='muted' style='font-size:0.8rem'>L3 snap 44%, 11.7 opp/g</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="wr" aria-labelledby="wr-heading">
+      <div class="section-label">WR · 48 ranked · Full PPR proj</div>
+      <h2 id="wr-heading">Wide receivers</h2>
+      <div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Note</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>Jaxon Smith-Njigba</td><td class='muted'>SEA</td><td class='muted'>at CAR</td><td class='num'>24.5</td><td class='muted' style='font-size:0.8rem'>Margin#1; L3 tgt share 41%, snap 78%</td></tr>
+<tr><td class='num'>2</td><td>Ja&#x27;Marr Chase</td><td class='muted'>CIN</td><td class='muted'>vs. BAL</td><td class='num'>21.1</td><td class='muted' style='font-size:0.8rem'>Margin#2; IT 31.25; EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 31%, snap 87%</td></tr>
+<tr><td class='num'>3</td><td>Amon-Ra St. Brown</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>18.4</td><td class='muted' style='font-size:0.8rem'>Margin#5; soft vs CHI (Margin); L3 tgt share 26%, snap 68%</td></tr>
+<tr><td class='num'>4</td><td>George Pickens</td><td class='muted'>DAL</td><td class='muted'>vs. NYG</td><td class='num'>19.5</td><td class='muted' style='font-size:0.8rem'>IT 28.0; L3 tgt share 33%, snap 78%</td></tr>
+<tr><td class='num'>5</td><td>Malik Nabers</td><td class='muted'>NYG</td><td class='muted'>at DAL</td><td class='num'>16.0</td><td class='muted' style='font-size:0.8rem'>Margin#8; soft vs DAL (Margin); Jameis Winston starts at DAL; J.J. McCarthy OUT with fract…</td></tr>
+<tr><td class='num'>6</td><td>Justin Jefferson</td><td class='muted'>MIN</td><td class='muted'>at NYJ</td><td class='num'>15.4</td><td class='muted' style='font-size:0.8rem'>Margin#7; L3 tgt share 30%, snap 95%</td></tr>
+<tr><td class='num'>7</td><td>Zay Flowers</td><td class='muted'>BAL</td><td class='muted'>at CIN</td><td class='num'>15.5</td><td class='muted' style='font-size:0.8rem'>Margin#6; EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 30%, snap 82%</td></tr>
+<tr><td class='num'>8</td><td>Christian Watson</td><td class='muted'>GB</td><td class='muted'>vs. HOU</td><td class='num'>15.5</td><td class='muted' style='font-size:0.8rem'>Margin#10; MNF Mon 1/4 (not locked); L3 tgt share 30%, snap 87%</td></tr>
+<tr><td class='num'>9</td><td>Chris Olave</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>15.7</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 24%, snap 90%</td></tr>
+<tr><td class='num'>10</td><td>Tee Higgins</td><td class='muted'>CIN</td><td class='muted'>vs. BAL</td><td class='num'>16.3</td><td class='muted' style='font-size:0.8rem'>Margin#4; IT 31.25; EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 17%, snap 76%</td></tr>
+<tr><td class='num'>11</td><td>Parker Washington</td><td class='muted'>JAX</td><td class='muted'>vs. WAS</td><td class='num'>15.3</td><td class='muted' style='font-size:0.8rem'>EARLY Sat 1/2 4:30 PM ET (not locked); L2 tgt share 32%, snap 68%</td></tr>
+<tr><td class='num'>12</td><td>Tetairoa McMillan</td><td class='muted'>CAR</td><td class='muted'>vs. SEA</td><td class='num'>15.4</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 28%, snap 83%</td></tr>
+<tr><td class='num'>13</td><td>Matthew Golden</td><td class='muted'>GB</td><td class='muted'>vs. HOU</td><td class='num'>14.4</td><td class='muted' style='font-size:0.8rem'>Margin#9; MNF Mon 1/4 (not locked); L3 tgt share 17%, snap 85%</td></tr>
+<tr><td class='num'>14</td><td>Jameson Williams</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>14.1</td><td class='muted' style='font-size:0.8rem'>soft vs CHI (Margin); L3 tgt share 27%, snap 86%</td></tr>
+<tr><td class='num'>15</td><td>Drake London</td><td class='muted'>ATL</td><td class='muted'>vs. NO</td><td class='num'>14.6</td><td class='muted' style='font-size:0.8rem'>TBD: Q (concussion): still in protocol but &quot;trending in the right direction&quot; (Stefanski, E…</td></tr>
+<tr><td class='num'>16</td><td>Pat Bryant</td><td class='muted'>DEN</td><td class='muted'>at NE</td><td class='num'>13.9</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 22%, snap 74%</td></tr>
+<tr><td class='num'>17</td><td>Khalil Shakir</td><td class='muted'>BUF</td><td class='muted'>at MIA</td><td class='num'>13.9</td><td class='muted' style='font-size:0.8rem'>IT 30.0; L3 tgt share 24%, snap 68%</td></tr>
+<tr><td class='num'>18</td><td>DJ Moore</td><td class='muted'>BUF</td><td class='muted'>at MIA</td><td class='num'>13.5</td><td class='muted' style='font-size:0.8rem'>IT 30.0; TBD: Q (knee): non-participant in Wed walk-through, Brady: day by day (ESPN 12/30…</td></tr>
+<tr><td class='num'>19</td><td>Rome Odunze</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>13.7</td><td class='muted' style='font-size:0.8rem'>IT 27.75; L3 tgt share 18%, snap 83%</td></tr>
+<tr><td class='num'>20</td><td>Luther Burden III</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>13.0</td><td class='muted' style='font-size:0.8rem'>IT 27.75; L3 tgt share 22%, snap 63%</td></tr>
+<tr><td class='num'>21</td><td>Garrett Wilson</td><td class='muted'>NYJ</td><td class='muted'>vs. MIN</td><td class='num'>13.0</td><td class='muted' style='font-size:0.8rem'>low IT 17.25; Jets undecided between Geno Smith (knee; limited Wed walkthrough, ESPN 12/30…</td></tr>
+<tr><td class='num'>22</td><td>Harrison Wallace III</td><td class='muted'>ARI</td><td class='muted'>vs. LV</td><td class='num'>12.4</td><td class='muted' style='font-size:0.8rem'>Carson Beck starts vs LV; 3 INT in Wk16 (ESPN 12/28) (+0.5); L3 tgt share 30%, snap 82%</td></tr>
+<tr><td class='num'>23</td><td>DeVonta Smith</td><td class='muted'>PHI</td><td class='muted'>at SF</td><td class='num'>12.9</td><td class='muted' style='font-size:0.8rem'>low IT 12.25; Tanner McKee expected again at SF; 119 pass yds, 0 TD in Wk16 (ESPN 12/25) (…</td></tr>
+<tr><td class='num'>24</td><td>Nico Collins</td><td class='muted'>HOU</td><td class='muted'>at GB</td><td class='num'>12.3</td><td class='muted' style='font-size:0.8rem'>low IT 19.0; MNF Mon 1/4 (not locked); L3 tgt share 19%, snap 89%</td></tr>
+<tr><td class='num'>25</td><td>Antonio Williams</td><td class='muted'>WAS</td><td class='muted'>at JAX</td><td class='num'>11.7</td><td class='muted' style='font-size:0.8rem'>low IT 18.5; EARLY Sat 1/2 4:30 PM ET (not locked); L2 tgt share 27%, snap 62%</td></tr>
+<tr><td class='num'>26</td><td>Jakobi Meyers</td><td class='muted'>JAX</td><td class='muted'>vs. WAS</td><td class='num'>11.4</td><td class='muted' style='font-size:0.8rem'>EARLY Sat 1/2 4:30 PM ET (not locked); L3 tgt share 28%, snap 77%</td></tr>
+<tr><td class='num'>27</td><td>KC Concepcion Jr.</td><td class='muted'>CLE</td><td class='muted'>vs. IND</td><td class='num'>11.9</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 22%, snap 74%</td></tr>
+<tr><td class='num'>28</td><td>Konata Mumpfield</td><td class='muted'>LAR</td><td class='muted'>at TB</td><td class='num'>12.4</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 25%, snap 90%</td></tr>
+<tr><td class='num'>29</td><td>Ladd McConkey</td><td class='muted'>LAC</td><td class='muted'>vs. KC</td><td class='num'>11.8</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; EARLY Sat 1/2 8:00 PM ET (not locked); L3 tgt share 19%, snap 81%</td></tr>
+<tr><td class='num'>30</td><td>DK Metcalf</td><td class='muted'>PIT</td><td class='muted'>at TEN</td><td class='num'>11.0</td><td class='muted' style='font-size:0.8rem'>soft vs TEN (Margin); Drew Allar starts at TEN; Will Howard benched after 4 INT (ESPN 12/2…</td></tr>
+<tr><td class='num'>31</td><td>Rashee Rice</td><td class='muted'>KC</td><td class='muted'>at LAC</td><td class='num'>11.5</td><td class='muted' style='font-size:0.8rem'>EARLY Sat 1/2 8:00 PM ET (not locked); L3 tgt share 19%, snap 76%</td></tr>
+<tr><td class='num'>32</td><td>Stefon Diggs</td><td class='muted'>WAS</td><td class='muted'>at JAX</td><td class='num'>11.1</td><td class='muted' style='font-size:0.8rem'>low IT 18.5; EARLY Sat 1/2 4:30 PM ET (not locked); TBD: Q (illness): not on field for ope…</td></tr>
+<tr><td class='num'>33</td><td>Jalen Coker</td><td class='muted'>CAR</td><td class='muted'>vs. SEA</td><td class='num'>10.7</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 24%, snap 83%</td></tr>
+<tr><td class='num'>34</td><td>Keenan Allen</td><td class='muted'>SF</td><td class='muted'>vs. PHI</td><td class='num'>10.2</td><td class='muted' style='font-size:0.8rem'>IT 29.25; L3 tgt share 15%, snap 60%</td></tr>
+<tr><td class='num'>35</td><td>Caleb Douglas</td><td class='muted'>MIA</td><td class='muted'>vs. BUF</td><td class='num'>11.2</td><td class='muted' style='font-size:0.8rem'>low IT 13.5; Kyle McCord expected to start vs BUF; Malik Willis out for season (ESPN 12/28…</td></tr>
+<tr><td class='num'>36</td><td>Jordyn Tyson</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>10.1</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 23%, snap 73%</td></tr>
+<tr><td class='num'>37</td><td>Denzel Boston</td><td class='muted'>CLE</td><td class='muted'>vs. IND</td><td class='num'>10.1</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 16%, snap 65%</td></tr>
+<tr><td class='num'>38</td><td>Jordan Addison</td><td class='muted'>MIN</td><td class='muted'>at NYJ</td><td class='num'>10.0</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 18%, snap 84%</td></tr>
+<tr><td class='num'>39</td><td>Ja&#x27;Kobi Lane</td><td class='muted'>BAL</td><td class='muted'>at CIN</td><td class='num'>9.5</td><td class='muted' style='font-size:0.8rem'>EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 19%, snap 80%</td></tr>
+<tr><td class='num'>40</td><td>Emeka Egbuka</td><td class='muted'>TB</td><td class='muted'>vs. LAR</td><td class='num'>9.4</td><td class='muted' style='font-size:0.8rem'>low IT 18.5; L3 tgt share 18%, snap 86%</td></tr>
+<tr><td class='num'>41</td><td>Jaylen Waddle</td><td class='muted'>DEN</td><td class='muted'>at NE</td><td class='num'>9.3</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 17%, snap 63%</td></tr>
+<tr><td class='num'>42</td><td>Ryan Flournoy</td><td class='muted'>DAL</td><td class='muted'>vs. NYG</td><td class='num'>9.1</td><td class='muted' style='font-size:0.8rem'>IT 28.0; L3 tgt share 16%, snap 74%</td></tr>
+<tr><td class='num'>43</td><td>Marvin Harrison Jr.</td><td class='muted'>HOU</td><td class='muted'>at GB</td><td class='num'>9.5</td><td class='muted' style='font-size:0.8rem'>low IT 19.0; MNF Mon 1/4 (not locked); L3 tgt share 20%, snap 67%</td></tr>
+<tr><td class='num'>44</td><td>Xavier Restrepo</td><td class='muted'>TEN</td><td class='muted'>vs. PIT</td><td class='num'>10.2</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; L3 tgt share 23%, snap 75%</td></tr>
+<tr><td class='num'>45</td><td>Tre Tucker</td><td class='muted'>LV</td><td class='muted'>at ARI</td><td class='num'>9.9</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 11%, snap 63%</td></tr>
+<tr><td class='num'>46</td><td>Reggie Virgil</td><td class='muted'>ARI</td><td class='muted'>vs. LV</td><td class='num'>9.2</td><td class='muted' style='font-size:0.8rem'>Carson Beck starts vs LV; 3 INT in Wk16 (ESPN 12/28) (+0.5); L3 tgt share 22%, snap 76%</td></tr>
+<tr><td class='num'>47</td><td>Quentin Johnston</td><td class='muted'>LAC</td><td class='muted'>vs. KC</td><td class='num'>7.5</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; EARLY Sat 1/2 8:00 PM ET (not locked); L3 tgt share 26%, snap 73%</td></tr>
+<tr><td class='num'>48</td><td>Elic Ayomanor</td><td class='muted'>TEN</td><td class='muted'>vs. PIT</td><td class='num'>9.2</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; L3 tgt share 15%, snap 92%</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="te" aria-labelledby="te-heading">
+      <div class="section-label">TE · 24 ranked · Full PPR proj</div>
+      <h2 id="te-heading">Tight ends</h2>
+      <div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Note</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>Brock Bowers</td><td class='muted'>LV</td><td class='muted'>at ARI</td><td class='num'>17.0</td><td class='muted' style='font-size:0.8rem'>Margin#1; soft vs ARI (Margin); L3 tgt share 30%, snap 74%</td></tr>
+<tr><td class='num'>2</td><td>Isaiah Likely</td><td class='muted'>NYG</td><td class='muted'>at DAL</td><td class='num'>15.5</td><td class='muted' style='font-size:0.8rem'>Margin#3; Jameis Winston starts at DAL; J.J. McCarthy OUT with fractured right thumb (ESPN…</td></tr>
+<tr><td class='num'>3</td><td>Trey McBride</td><td class='muted'>ARI</td><td class='muted'>vs. LV</td><td class='num'>14.7</td><td class='muted' style='font-size:0.8rem'>Margin#2; Carson Beck starts vs LV; 3 INT in Wk16 (ESPN 12/28) (+0.5); TBD: Q (knee): limi…</td></tr>
+<tr><td class='num'>4</td><td>George Kittle</td><td class='muted'>SF</td><td class='muted'>vs. PHI</td><td class='num'>13.6</td><td class='muted' style='font-size:0.8rem'>Margin#4; IT 29.25; L3 tgt share 15%, snap 88%</td></tr>
+<tr><td class='num'>5</td><td>Travis Kelce</td><td class='muted'>KC</td><td class='muted'>at LAC</td><td class='num'>13.1</td><td class='muted' style='font-size:0.8rem'>Margin#5; EARLY Sat 1/2 8:00 PM ET (not locked); L3 tgt share 32%, snap 84%</td></tr>
+<tr><td class='num'>6</td><td>Harold Fannin Jr.</td><td class='muted'>CLE</td><td class='muted'>vs. IND</td><td class='num'>12.7</td><td class='muted' style='font-size:0.8rem'>Margin#6; L3 tgt share 26%, snap 84%</td></tr>
+<tr><td class='num'>7</td><td>T.J. Hockenson</td><td class='muted'>MIN</td><td class='muted'>at NYJ</td><td class='num'>11.2</td><td class='muted' style='font-size:0.8rem'>Margin#8; L3 tgt share 22%, snap 77%</td></tr>
+<tr><td class='num'>8</td><td>Colston Loveland</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>10.1</td><td class='muted' style='font-size:0.8rem'>Margin#7; soft vs DET (Margin); IT 27.75; L1 tgt share 23%, snap 63%</td></tr>
+<tr><td class='num'>9</td><td>Tyler Warren</td><td class='muted'>IND</td><td class='muted'>at CLE</td><td class='num'>10.0</td><td class='muted' style='font-size:0.8rem'>Margin#10; low IT 17.5; L3 tgt share 28%, snap 90%</td></tr>
+<tr><td class='num'>10</td><td>Dalton Kincaid</td><td class='muted'>BUF</td><td class='muted'>at MIA</td><td class='num'>9.2</td><td class='muted' style='font-size:0.8rem'>IT 30.0; TBD: Q (hip): limited in Wed walk-through (ESPN 12/30) — no fade (tweak 3: trend…</td></tr>
+<tr><td class='num'>11</td><td>Sam LaPorta</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>9.2</td><td class='muted' style='font-size:0.8rem'>Margin#9; L3 tgt share 18%, snap 88%</td></tr>
+<tr><td class='num'>12</td><td>Kyle Pitts Sr.</td><td class='muted'>ATL</td><td class='muted'>vs. NO</td><td class='num'>8.8</td><td class='muted' style='font-size:0.8rem'>TBD: Q (foot): limited Wed (ESPN 12/30) — no fade (tweak 3: trend not down); L3 tgt share…</td></tr>
+<tr><td class='num'>13</td><td>Juwan Johnson</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>8.3</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 19%, snap 53%</td></tr>
+<tr><td class='num'>14</td><td>Brenton Strange</td><td class='muted'>JAX</td><td class='muted'>vs. WAS</td><td class='num'>8.2</td><td class='muted' style='font-size:0.8rem'>soft vs WAS (Margin); EARLY Sat 1/2 4:30 PM ET (not locked); L3 tgt share 11%, snap 71%</td></tr>
+<tr><td class='num'>15</td><td>Tommy Tremble</td><td class='muted'>CAR</td><td class='muted'>vs. SEA</td><td class='num'>8.1</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 19%, snap 83%</td></tr>
+<tr><td class='num'>16</td><td>Colby Parkinson</td><td class='muted'>LAR</td><td class='muted'>at TB</td><td class='num'>7.5</td><td class='muted' style='font-size:0.8rem'>TBD: Q (hip): estimated limited in Wed walkthrough (ESPN 12/30) — no fade (tweak 3: trend…</td></tr>
+<tr><td class='num'>17</td><td>Hunter Henry</td><td class='muted'>NE</td><td class='muted'>vs. DEN</td><td class='num'>8.2</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; Tommy DeVito expected to start vs DEN; Maye OUT (fibula, ESPN 12/28) (+1); L3…</td></tr>
+<tr><td class='num'>18</td><td>Brevyn Spann-Ford</td><td class='muted'>DAL</td><td class='muted'>vs. NYG</td><td class='num'>7.4</td><td class='muted' style='font-size:0.8rem'>IT 28.0; L3 tgt share 11%, snap 83%</td></tr>
+<tr><td class='num'>19</td><td>Mike Gesicki</td><td class='muted'>CIN</td><td class='muted'>vs. BAL</td><td class='num'>7.3</td><td class='muted' style='font-size:0.8rem'>IT 31.25; EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 11%, snap 34%</td></tr>
+<tr><td class='num'>20</td><td>AJ Barner</td><td class='muted'>SEA</td><td class='muted'>at CAR</td><td class='num'>7.0</td><td class='muted' style='font-size:0.8rem'>L3 tgt share 11%, snap 86%</td></tr>
+<tr><td class='num'>21</td><td>Chig Okonkwo</td><td class='muted'>WAS</td><td class='muted'>at JAX</td><td class='num'>6.9</td><td class='muted' style='font-size:0.8rem'>low IT 18.5; EARLY Sat 1/2 4:30 PM ET (not locked); L3 tgt share 18%, snap 65%</td></tr>
+<tr><td class='num'>22</td><td>Gunnar Helm</td><td class='muted'>TEN</td><td class='muted'>vs. PIT</td><td class='num'>6.6</td><td class='muted' style='font-size:0.8rem'>low IT 18.0; L3 tgt share 19%, snap 80%</td></tr>
+<tr><td class='num'>23</td><td>Dallas Goedert</td><td class='muted'>PHI</td><td class='muted'>at SF</td><td class='num'>7.7</td><td class='muted' style='font-size:0.8rem'>low IT 12.25; Tanner McKee expected again at SF; 119 pass yds, 0 TD in Wk16 (ESPN 12/25) (…</td></tr>
+<tr><td class='num'>24</td><td>Mark Andrews</td><td class='muted'>BAL</td><td class='muted'>at CIN</td><td class='num'>6.8</td><td class='muted' style='font-size:0.8rem'>EARLY Thu 12/31 8:15 PM ET (not locked); L3 tgt share 12%, snap 63%</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="sleepers" aria-labelledby="sleepers-heading">
+      <div class="section-label">Sleepers · 5</div>
+      <h2 id="sleepers-heading">Sleeper picks</h2>
+      <p class="lede">Players we like more than consensus this week.</p>
+      <div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Why</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>Spencer Rattler</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>16.0</td><td class='muted' style='font-size:0.8rem'>SLEEPER: Threw for 293 yds and 3 TD (24.5 PPR) in Wk16 and remains NO&#x27;s starter at ATL wit…</td></tr>
+<tr><td class='num'>2</td><td>Audric Estime</td><td class='muted'>NO</td><td class='muted'>at ATL</td><td class='num'>10.8</td><td class='muted' style='font-size:0.8rem'>SLEEPER: 15 carries and 3 targets in Wk16, and figures to remain heavily involved (ESPN 12…</td></tr>
+<tr><td class='num'>3</td><td>Jameson Williams</td><td class='muted'>DET</td><td class='muted'>at CHI</td><td class='num'>14.1</td><td class='muted' style='font-size:0.8rem'>SLEEPER: 27% target share over his last 3 games (Sleeper Wk14-16); DET at CHI, and CHI is…</td></tr>
+<tr><td class='num'>4</td><td>Konata Mumpfield</td><td class='muted'>LAR</td><td class='muted'>at TB</td><td class='num'>12.4</td><td class='muted' style='font-size:0.8rem'>SLEEPER: 12 targets in Wk16 and a 25% target share over his last 3 games, with at least 85…</td></tr>
+<tr><td class='num'>5</td><td>Colston Loveland</td><td class='muted'>CHI</td><td class='muted'>vs. DET</td><td class='num'>10.1</td><td class='muted' style='font-size:0.8rem'>SLEEPER: CHI implied total 27.75 vs DET (eDraft Dec 31); DET is a top-3 softest defense vs…</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section id="busts" aria-labelledby="busts-heading">
+      <div class="section-label">Busts · 5</div>
+      <h2 id="busts-heading">Bust calls</h2>
+      <p class="lede">Players we are fading relative to consensus. Thursday BAL at CIN locks Thursday.</p>
+      <div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Player</th><th>Team</th><th>Opp</th><th>Proj</th><th>Why</th></tr></thead><tbody>
+<tr><td class='num'>1</td><td>DeVonta Smith</td><td class='muted'>PHI</td><td class='muted'>at SF</td><td class='num'>12.9</td><td class='muted' style='font-size:0.8rem'>BUST: PHI implied 12.25, the lowest on the slate (SF -17, total 41.5, eDraft Dec 31); Tann…</td></tr>
+<tr><td class='num'>2</td><td>Garrett Wilson</td><td class='muted'>NYJ</td><td class='muted'>vs. MIN</td><td class='num'>13.0</td><td class='muted' style='font-size:0.8rem'>BUST: NYJ implied 17.25 vs MIN (eDraft Dec 31); Jets still undecided between Geno Smith (k…</td></tr>
+<tr><td class='num'>3</td><td>Keenan Allen</td><td class='muted'>SF</td><td class='muted'>vs. PHI</td><td class='num'>10.2</td><td class='muted' style='font-size:0.8rem'>BUST: 15% target share over his last 3 games (Sleeper Wk14-16); Mike Evans and Deebo Samue…</td></tr>
+<tr><td class='num'>4</td><td>Cam Skattebo</td><td class='muted'>NYG</td><td class='muted'>at DAL</td><td class='num'>12.8</td><td class='muted' style='font-size:0.8rem'>BUST: Fell to 35% of snaps and 5 carries in Wk16; Tyrone Tracy Jr. played 60% of snaps wit…</td></tr>
+<tr><td class='num'>5</td><td>Rhamondre Stevenson</td><td class='muted'>NE</td><td class='muted'>vs. DEN</td><td class='num'>14.6</td><td class='muted' style='font-size:0.8rem'>BUST: Snaps fell from 89% in Wk15 to 53% in Wk16, with 6 carries (Sleeper); new Q (knee),…</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-label">Last week</div>
+      <h2>Week 16 report card</h2>
+      <p class="lede">How closely our Week 16 order matched actual full-PPR finishes (1.0 = perfect, 0 ≈ random). Sleepers hit 2 of 5. Busts confirmed 3 of 5.</p>
+      <div class="grade-grid">
+      <div class="grade-card">
+        <div class="pos">QB</div>
+        <div class="stat">0.13</div>
+        <div class="explain"><strong>Spearman</strong> · 4 / 10 top-10 hit rate<br>Down from 0.69 last week. Four of our top 10 finished in the top 10. Josh Allen, ranked QB1, finished QB1, while Brock Purdy (QB4) finished QB31.</div>
+      </div>
+      <div class="grade-card">
+        <div class="pos">RB</div>
+        <div class="stat">0.45</div>
+        <div class="explain"><strong>Spearman</strong> · 6 / 12 top-12 hit rate<br>Up from 0.39 last week. Six of our top 12 finished in the top 12. Braelon Allen, ranked RB24, finished RB9.</div>
+      </div>
+      <div class="grade-card">
+        <div class="pos">WR</div>
+        <div class="stat">0.10</div>
+        <div class="explain"><strong>Spearman</strong> · 2 / 12 top-12 hit rate<br>Down from 0.33 last week. Two of our top 12 finished in the top 12. George Pickens, ranked WR13, finished WR1, while Parker Washington (WR6) finished WR100.</div>
+      </div>
+      <div class="grade-card">
+        <div class="pos">TE</div>
+        <div class="stat">0.42</div>
+        <div class="explain"><strong>Spearman</strong> · 7 / 12 top-12 hit rate<br>Up from 0.29 last week. Seven of our top 12 finished in the top 12. Isaiah Likely, ranked TE2, finished TE1.</div>
+      </div></div>
+      <p><a href="week-16.html" style="color:var(--red);font-weight:800;text-decoration:none">Open Week 16 rankings →</a></p>
+    </section>
+
+    <footer>
+      <p><strong>© 2026 Fantasy Lifeline.</strong> Informational only, not betting advice. 21+. Not affiliated with the NFL.</p>
+      <p style="margin-top:0.5rem"><a href="index.html">Home</a> · <a href="week-8.html">Week 8</a> · <a href="week-9.html">Week 9</a> · <a href="week-10.html">Week 10</a> · <a href="week-11.html">Week 11</a> · <a href="week-12.html">Week 12</a> · <a href="week-13.html">Week 13</a> · <a href="week-14.html">Week 14</a> · <a href="week-15.html">Week 15</a> · <a href="week-16.html">Week 16</a> · <a href="week-17.html">Week 17</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
